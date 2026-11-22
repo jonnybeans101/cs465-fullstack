@@ -1,24 +1,33 @@
 
 [
   {
+    "code": "GALR210214",
     "name": "Gale Reef",
-    "image": "reef1.jpg",
     "length": "3 days",
-    "price": "$1,000",
+    "start": "2021-02-14T08:00:00Z",
+    "resort": "Emerald Bay, 3 stars",
+    "perPerson": "1000.00",
+    "image": "reef1.jpg",
     "description": "Gale Reef - Explore this beautiful destination."
   },
   {
+    "code": "DAWR210315",
     "name": "Dawson's Reef",
-    "image": "reef2.jpg",
     "length": "3 days",
-    "price": "$1,000",
+    "start": "2021-03-15T08:00:00Z",
+    "resort": "Blue Lagoon, 4 stars",
+    "perPerson": "1000.00",
+    "image": "reef2.jpg",
     "description": "Dawson's Reef - Discover beautiful coral reefs and marine life."
   },
   {
+    "code": "CLAR210621",
     "name": "Clair's Reef",
-    "image": "reef3.jpg",
     "length": "3 days",
-    "price": "$1,000",
+    "start": "2021-06-21T08:00:00Z",
+    "resort": "Coral Sands, 5 stars",
+    "perPerson": "1000.00",
+    "image": "reef3.jpg",
     "description": "Clair's Reef - Experience an unforgettable underwater adventure."
   }
 ]

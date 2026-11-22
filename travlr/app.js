@@ -10,6 +10,12 @@ var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
 
+// Connect to MongoDB
+const { connectDB } = require('./app_server/models/db');
+connectDB().catch(console.error);
+
+var app = express();
+
 var app = express();
 
 // View engine setup
