@@ -16,8 +16,6 @@ connectDB().catch(console.error);
 
 var app = express();
 
-var app = express();
-
 // View engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
