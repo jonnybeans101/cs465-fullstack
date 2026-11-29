@@ -10,8 +10,11 @@ var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
 
+// Import API routes
+var apiRouter = require('./app_api/routes/index');
+
 // Connect to MongoDB
-const { connectDB } = require('./app_server/models/db');
+const { connectDB } = require('./app_api/models/db');
 connectDB().catch(console.error);
 
 var app = express();
@@ -27,10 +30,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Register routes
+// Register website routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
+
+// Register REST API routes
+app.use('/api', apiRouter);
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -43,7 +49,14 @@ app.use(function(err, req, res, next) {
     res.locals.message = err.message;
     res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-    // Render the error page
+    // Return JSON errors for API requests
+    if (/^\/api(?:\/|$)/i.test(req.originalUrl)) {
+        return res.status(err.status || 500).json({
+            message: err.message
+        });
+    }
+
+    // Render the error page for website requests
     res.status(err.status || 500);
     res.render('error');
 });
