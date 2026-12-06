@@ -17,7 +17,17 @@ var apiRouter = require('./app_api/routes/index');
 const { connectDB } = require('./app_api/models/db');
 connectDB().catch(console.error);
 
+connectDB().catch(console.error);
+
+var cors = require('cors');
+
 var app = express();
+
+app.use(cors({
+  origin: 'http://localhost:4200',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // View engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));

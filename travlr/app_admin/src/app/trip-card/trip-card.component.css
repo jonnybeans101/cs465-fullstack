@@ -1,0 +1,16 @@
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+}
+
+.card-header h5 {
+  margin: 0;
+}
+
+.card-body {
+  padding: 20px;
+}
