@@ -69,4 +69,3 @@ router
     .post(authController.login);
 
 module.exports = router;
-Get-Process -Id 22208
