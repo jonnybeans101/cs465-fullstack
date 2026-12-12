@@ -1,30 +1,41 @@
+
 <div class="d-flex justify-content-between align-items-center mb-4">
 
-  <h2>Trip Listing</h2>
+    <h2>Trip Listing</h2>
 
-  <button class="btn btn-success" routerLink="/add-trip">
-    Add Trip
-  </button>
+    @if (isLoggedIn()) {
+
+        <button
+            class="btn btn-success"
+            routerLink="/add-trip">
+            Add Trip
+        </button>
+
+    }
 
 </div>
 
 @if (message()) {
-  <div class="alert alert-warning">
-    {{ message() }}
-  </div>
+
+    <div class="alert alert-warning">
+        {{ message() }}
+    </div>
+
 }
 
 <div class="row g-4">
 
-  @for (trip of trips(); track trip.code) {
+    @for (trip of trips(); track trip.code) {
 
-    <div class="col-md-4">
-      <app-trip-card
-  [trip]="trip"
-  (tripDeleted)="getTrips()">
-</app-trip-card>
-    </div>
+        <div class="col-md-4">
 
-  }
+            <app-trip-card
+                [trip]="trip"
+                (tripDeleted)="getTrips()">
+            </app-trip-card>
+
+        </div>
+
+    }
 
 </div>
